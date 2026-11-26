@@ -103,6 +103,8 @@ Respuestas de referencia:
 
 ## Reglas al editar
 
+- Empujar: el remoto SSH falla (llave no autorizada). Usar `git push https://github.com/l20j45/robotica.git master`; el token de `gh` (protocolo HTTPS) maneja las credenciales. Antes de empujar, siempre hacer fetch: el docente publica desde otras máquinas.
+
 - No cambies sesiones anteriores sin pedirlo. Son materiales ya usados en clase.
 - Si creas una sesión nueva, sigue la estructura de `sesion6/` o `sesion8/`. Si agregas una tarjeta a `index.html`, copia el formato de las existentes.
 - Las citas tipo `[cite: 4]` en `sesion6/` son artefactos de una herramienta anterior. No las copies a material nuevo.
