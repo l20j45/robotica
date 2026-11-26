@@ -94,6 +94,7 @@ Primera del bloque de programación (sesiones 9–12). Concepto central: el prog
   - `5-7_gato_secuencia.sb3`: el gato saluda y ejecuta una fila de 4 bloques en orden.
   - `7-9_coreografia_repetir.sb3`: el gato recorre un cuadrado pequeño con REPETIR 4 [mover 60, girar 90].
   - `9-11_cuadrado_lapiz.sb3`: cuadrado de 100 pasos dibujado con la extensión Lápiz (incluida en el .sb3).
+  - `extra_persecucion_2jugadores.sb3`: dos jugadores — el Gato con WASD y el Auto con flechas en una cancha verde con borde; al tocarse el Auto dice "¡Perdiste! ¡Se tocaron!" y se detiene todo (control_stop "all"). Servido de ejemplo para la sesión 10 (condicionales y colisiones: "si tocando Gato → perder").
   Generados con script de Python; si Scratch no los abre, reconstruirlos con los bloques de `sesion.html`.
 
 Respuestas de referencia:
