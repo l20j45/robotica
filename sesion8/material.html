@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Materiales y Fichas Imprimibles - Programar un Videojuego (Sesión 8)</title>
+    <style>
+      @page { size: letter portrait; margin: 1.2cm; }
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+      body { background: #ffffff; color: #0f172a; line-height: 1.4; padding: 1rem; }
+      .page {
+        width: 100%; max-width: 800px; margin: 0 auto 2rem auto; padding: 1.5rem;
+        border: 2px dashed #cbd5e1; border-radius: 12px; page-break-after: always;
+      }
+      .no-print-bar {
+        background: #0284c7; color: #ffffff; padding: 1rem; text-align: center; margin-bottom: 1.5rem; border-radius: 8px;
+      }
+      .no-print-bar button {
+        font-size: 1rem; font-weight: bold; padding: 0.6rem 1.2rem; background: #f59e0b;
+        border: none; color: #ffffff; border-radius: 8px; cursor: pointer;
+      }
+      h1 { font-size: 1.4rem; color: #0284c7; text-align: center; text-transform: uppercase; margin-bottom: 0.2rem; }
+      h2 { font-size: 1.1rem; color: #334155; margin: 0.8rem 0 0.4rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 0.2rem; }
+      .subtitle { text-align: center; font-weight: bold; color: #475569; margin-bottom: 1rem; }
+      .info-box {
+        border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; justify-content: space-between;
+      }
+      .card { border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border: 2px solid #e2e8f0; }
+      .c-a { border-color: #f59e0b; background: #fffbeb; }
+      .c-b { border-color: #16a34a; background: #f0fdf4; }
+      .c-c { border-color: #9333ea; background: #faf5ff; }
+      table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+      th, td { border: 1px solid #64748b; padding: 0.5rem; text-align: center; }
+      th { background: #f1f5f9; }
+      .line { border-bottom: 1px solid #0f172a; display: inline-block; min-width: 180px; }
+      pre { background: #1e293b; color: #f8fafc; padding: 0.8rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; }
+      ul { margin-left: 1.2rem; }
+      .color-box { display: inline-block; width: 22px; height: 22px; border: 1px solid #0f172a; border-radius: 4px; vertical-align: middle; }
+      @media print {
+        .no-print-bar { display: none; }
+        body { padding: 0; }
+        .page { border: none; padding: 0; margin: 0; width: 100%; max-width: 100%; page-break-after: always; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="no-print-bar">
+      <span>Documento listo para impresión. Haz clic aquí: </span>
+      <button onclick="window.print()">🖨️ Imprimir Fichas</button>
+    </div>
+
+    <!-- HOJA 0: MATERIALES Y PREPARACIÓN -->
+    <div class="page">
+      <h1>🧰 Preparación de la Sesión</h1>
+      <div class="subtitle">Programar un Videojuego (Sesión 8)</div>
+
+      <div class="card" style="border-color: #0284c7; background: #f0f9ff">
+        <h2>📦 Materiales por grupo</h2>
+        <ul>
+          <li>Tarjetas de colores: <span class="color-box" style="background:#ef4444"></span> roja, <span class="color-box" style="background:#22c55e"></span> verde, <span class="color-box" style="background:#eab308"></span> amarilla (una de cada una).</li>
+          <li>Sillas o conos para marcar la pista; cinta adhesiva para el piso.</li>
+          <li>Fichas impresas (una por niño) y lápices.</li>
+          <li>Pizarrón con plumones.</li>
+          <li><b>Opcional:</b> 2 computadoras con el editor de Scratch abierto (scratch.mit.edu/projects/editor).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>✅ Revisión antes de clase</h2>
+        <ul>
+          <li>Probar Scratch en las 2 computadoras con el teclado (flechas y espacio).</li>
+          <li>Confirmar que el navegador permite el editor sin pedir instalación.</li>
+          <li>Tener la ficha del grupo lista y una copia de repuesto.</li>
+          <li>Guardar el kit de Arduino y protoboard: hoy no se usa.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HOJA 1: FICHA 5-7 AÑOS -->
+    <div class="page">
+      <h1>🎮 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">Mis Reglas de Juego (5–7 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-a">
+        <h2>🟥🟩🟨 1. Completa las reglas de mi personaje</h2>
+        <p>Dibuja lo que pasa en cada regla. Recuerda: <b>SI</b> pasa algo, <b>ENTONCES</b> el personaje hace algo.</p>
+        <table>
+          <tr><th>SI la tarjeta es...</th><th>ENTONCES mi personaje...</th><th>Dibujo</th></tr>
+          <tr><td><span class="color-box" style="background:#22c55e"></span> Verde</td><td>______________________</td><td style="width:90px"></td></tr>
+          <tr><td><span class="color-box" style="background:#ef4444"></span> Roja</td><td>______________________</td><td></td></tr>
+          <tr><td><span class="color-box" style="background:#eab308"></span> Amarilla</td><td>______________________</td><td></td></tr>
+        </table>
+      </div>
+
+      <div class="card c-a">
+        <h2>🤔 2. Sigue la regla</h2>
+        <p>El docente levanta la tarjeta <b>roja</b>, luego la <b>verde</b>. Marca con una palomita lo que hace tu personaje:</p>
+        <p>
+          Tarjeta roja: [ &nbsp; ] Camina &nbsp;&nbsp;&nbsp; [ &nbsp; ] Se para &nbsp;&nbsp;&nbsp; [ &nbsp; ] Brinca<br><br>
+          Tarjeta verde: [ &nbsp; ] Camina &nbsp;&nbsp;&nbsp; [ &nbsp; ] Se para &nbsp;&nbsp;&nbsp; [ &nbsp; ] Brinca
+        </p>
+      </div>
+
+      <div class="card c-a">
+        <h2>🎨 3. Dibuja tu personaje favorito</h2>
+        <p>Escribe una regla más para tu personaje:</p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <div style="width: 100%; height: 140px; border: 2px dashed #d97706; border-radius: 8px; margin-top: 0.5rem; background: #ffffff;"></div>
+      </div>
+    </div>
+
+    <!-- HOJA 2: FICHA 7-9 AÑOS -->
+    <div class="page">
+      <h1>🎮 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">Reglas de la Ciudad y Cazador de Bugs (7–9 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-b">
+        <h3>🚦 1. Programa las reglas del auto</h3>
+        <p>Completa las instrucciones que debe seguir el auto para no chocar:</p>
+        <table>
+          <tr><th>¿Qué ve el auto?</th><th>Instrucción (código)</th></tr>
+          <tr><td>Semáforo en ROJO 🔴</td><td><b>SI</b> ves luz roja <b>ENTONCES</b> ______________________</td></tr>
+          <tr><td>Patrulla atrás con sirena 🚓</td><td><b>SI</b> hay patrulla atrás <b>ENTONCES</b> ________________________</td></tr>
+          <tr><td>Calle libre y tecla Nitro 🔥</td><td><b>SI</b> presionas Nitro <b>ENTONCES</b> ____________________</td></tr>
+          <tr><td>Ningún peligro al frente 🛣️</td><td><b>SINO</b> ____________________</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-b">
+        <h3>🥇 2. ¿Qué regla va primero?</h3>
+        <p>El auto tiene el semáforo en rojo <b>y</b> una patrulla atrás. Escribe qué hace el auto y por qué:</p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+
+      <div class="card c-b">
+        <h3>🐛 3. ¡Cazador de Bugs! (encuentra y corrige el error)</h3>
+        <p>Un programador escribió este código para el auto. Tiene un error:</p>
+        <pre>
+SI (Semaforo = ROJO) {
+   Frenar();
+}
+SINO {
+   Avanzar();
+}
+        </pre>
+        <p><b>A) ¿Qué pasará en el juego cuando el semáforo esté en rojo?</b></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><b>B) Escribe la línea corregida:</b></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+    </div>
+
+    <!-- HOJA 3: FICHA 9-11 AÑOS -->
+    <div class="page">
+      <h1>🎮 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">Variables, Estrellas, Distancia y Nitro (9–11 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-c">
+        <h3>⭐ 1. Sistema de búsqueda (variables y condicionales)</h3>
+        <p>La variable <code>estrellas</code> decide qué vehículos persiguen al jugador:</p>
+        <pre>
+int estrellas = 0;
+
+// Cada vez que el jugador pasa un semáforo en rojo:
+estrellas = estrellas + 1;
+
+if (estrellas == 1) {
+    enviarPatrullaNormal();
+} else if (estrellas == 3) {
+    enviarHelicoptero();
+} else if (estrellas &gt;= 5) {
+    _________________________________; // ¡Inventa qué pasa en nivel 5!
+}
+        </pre>
+        <p><b>A) ¿Qué pasa cuando <code>estrellas</code> vale 2? ¿Por qué?</b></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><b>B) Escribe una línea que cubra el caso de 2 estrellas:</b></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+
+      <div class="card c-c">
+        <h3>📍 2. Distancia en el minimapa (coordenadas y función)</h3>
+        <p>Tu auto está en <b>(X = 2, Y = 1)</b>. La misión secreta está en <b>(X = 6, Y = 4)</b>.</p>
+        <ul>
+          <li>Cuadras que hay que avanzar en X: <span class="line"></span></li>
+          <li>Cuadras que hay que avanzar en Y: <span class="line"></span></li>
+          <li>Mínimo total de cuadras: <span class="line"></span></li>
+        </ul>
+        <p><b>Escribe la función que calcula el mínimo de cuadras entre dos puntos:</b></p>
+        <pre>
+int distancia(int x1, int y1, int x2, int y2) {
+    return ______________________________;
+}
+        </pre>
+      </div>
+
+      <div class="card c-c">
+        <h3>⚡ 3. Reto de lógica: el Nitro</h3>
+        <p>Escribe en pseudocódigo (<code>SI / ENTONCES / SINO</code>) un botón de Nitro que <b>solo funcione si <code>gasolina</code> es mayor a 20</b>. Si no alcanza, debe mostrar un mensaje:</p>
+        <p><span class="line" style="width: 100%; margin-top: 0.7rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-top: 0.7rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-top: 0.7rem;"></span></p>
+      </div>
+    </div>
+    <!-- HOJA 4: PLAN B - ARDUINO -->
+  <div class="page">
+    <h1>🔌 Plan B: El Nitro de verdad</h1>
+    <div class="subtitle">Actividad extra con Arduino (solo si sobra tiempo)</div>
+
+    <div class="card" style="border-color: #dc2626; background: #fef2f2">
+      <h2>📦 Materiales por equipo (2–3 alumnos)</h2>
+      <ul>
+        <li><b>1 Arduino UNO</b> con cable USB de datos.</li>
+        <li><b>1 Protoboard</b> (400 puntos).</li>
+        <li><b>1 Pulsador</b> de 4 patas (cruzando la zanja central).</li>
+        <li><b>1 LED verde</b> y <b>1 LED rojo</b> de 5 mm.</li>
+        <li><b>2 Resistencias de 220 Ω</b> (una por LED).</li>
+        <li><b>6 Cables Jumper:</b> 1 azul (pin 8), 1 verde (pin 5), 1 amarillo (pin 6), 3 negros (GND).</li>
+      </ul>
+      <p style="margin-top: 0.5rem;"><b>Regla de seguridad:</b> armar con el USB desconectado y pedir revisión al docente antes de conectar.</p>
+    </div>
+
+    <div class="card" style="border-color: #dc2626">
+      <h2>🔗 Tabla de conexiones</h2>
+      <table>
+        <tr><th>Pin en Arduino</th><th>Componente</th><th>Color de cable</th></tr>
+        <tr><td>Pin 8</td><td>Botón (Nitro)</td><td>Azul</td></tr>
+        <tr><td>Pin 5</td><td>LED verde (+, pata larga)</td><td>Verde</td></tr>
+        <tr><td>Pin 6</td><td>LED rojo (+, pata larga)</td><td>Amarillo</td></tr>
+        <tr><td>GND</td><td>Riel (−) de la protoboard</td><td>Negro</td></tr>
+      </table>
+      <p style="margin-top: 0.5rem;">Las patas cortas (−) de los LEDs van primero a <b>su resistencia de 220 Ω</b> y esta al riel (−).</p>
+    </div>
+
+    <div class="card" style="border-color: #dc2626">
+      <h2>💻 Código (se carga desde la computadora del docente)</h2>
+      <pre>
+const int PIN_BOTON = 8;
+const int PIN_VERDE = 5;
+const int PIN_ROJO  = 6;
+
+void setup() {
+  pinMode(PIN_BOTON, INPUT_PULLUP);
+  pinMode(PIN_VERDE, OUTPUT);
+  pinMode(PIN_ROJO,  OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(PIN_BOTON) == LOW) {
+    digitalWrite(PIN_VERDE, HIGH);
+    digitalWrite(PIN_ROJO,  LOW);
+  } else {
+    digitalWrite(PIN_VERDE, LOW);
+    digitalWrite(PIN_ROJO,  HIGH);
+  }
+}</pre>
+      <p style="margin-top: 0.5rem;"><b>Pregunta antes de cargar:</b> ¿qué LED creen que va a encender con el botón suelto? ¿Y presionado?</p>
+    </div>
+  </div>
+</body>
+</html>

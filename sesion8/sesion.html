@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Clase: Programar un Videojuego (Sesión 8)</title>
+    <style>
+      :root {
+        --bg: #fff8e7;
+        --card: #fff;
+        --ink: #1e293b;
+        --sub: #475569;
+        --line: #e2e8f0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --ink: #f8fafc;
+          --sub: #94a3b8;
+          --line: #334155;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+        padding: 1rem;
+      }
+      main { max-width: 900px; margin: auto; }
+      h1 { font-size: 1.7rem; text-align: center; margin: 0.4rem 0 0.8rem; }
+      h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+      h3 { font-size: 1.05rem; margin: 0.9rem 0 0.3rem; color: var(--c); }
+      p, li { margin-bottom: 0.4rem; }
+      ul, ol { margin-left: 1.3rem; }
+      nav { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
+      nav button {
+        font: inherit; font-weight: bold; padding: 0.6rem 1rem; border-radius: 14px;
+        border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+      }
+      nav button.on { background: var(--c); color: #fff; border-color: var(--c); }
+      section {
+        display: none; background: var(--card); border: 1px solid var(--line);
+        border-top: 6px solid var(--c); border-radius: 20px; padding: 1.3rem;
+      }
+      section.on { display: block; }
+      .box { border: 2px dashed var(--c); border-radius: 14px; padding: 0.8rem 1rem; margin: 0.8rem 0; }
+      .wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; min-width: 320px; }
+      th, td { border: 2px solid var(--c); padding: 0.5rem; text-align: center; }
+      th { background: color-mix(in srgb, var(--c) 20%, transparent); }
+      .tl td:first-child { white-space: nowrap; font-weight: bold; }
+      .tl td:nth-child(3), .l td { text-align: left; }
+      pre { background: color-mix(in srgb, var(--c) 12%, transparent); border-radius: 10px; padding: 0.8rem; overflow-x: auto; font-size: 0.92rem; margin: 0.5rem 0; }
+      .pr { text-align: center; margin: 1rem 0; }
+      .pr button { font: inherit; padding: 0.5rem 1.2rem; border-radius: 12px; border: 0; background: #f59e0b; font-weight: bold; cursor: pointer; }
+      @media print {
+        nav, .pr, .noprint { display: none; }
+        section { display: block !important; break-after: page; border: 0; }
+        body { background: #fff; color: #000; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🎮 Guía Didáctica: Programar un Videojuego</h1>
+      <nav>
+        <button class="on" style="--c: #0284c7" onclick="showTab('plan', this)">📋 Explicación y estaciones</button>
+        <button style="--c: #f59e0b" onclick="showTab('a', this)">⭐ 5–7 años</button>
+        <button style="--c: #16a34a" onclick="showTab('b', this)">🚀 7–9 años</button>
+        <button style="--c: #9333ea" onclick="showTab('c', this)">⚙️ 9–11 años</button>
+        <button style="--c: #dc2626" onclick="showTab('d', this)">🔌 Plan B: Arduino</button>
+      </nav>
+
+      <!-- VISIÓN GENERAL -->
+      <section id="plan" class="on" style="--c: #0284c7">
+        <h2>📋 Visión General (1 h 30 min por grupo)</h2>
+        <p>
+          Hoy el foco es la <b>lógica de programación</b>, no la electrónica. No se usan cables ni Arduino. Cada grupo
+          aprende cómo funciona un videojuego por dentro usando las ideas que ya conocen: <b>SI / ENTONCES</b>,
+          <b>SINO</b> y los pulsadores que ya programaron.
+        </p>
+
+        <div class="box">
+          <h3>🧠 Tres ideas que deben quedarse</h3>
+          <ol>
+            <li><b>Un programa es una lista de reglas.</b> La computadora solo hace lo que dicen las reglas.</li>
+            <li><b>El juego repite las reglas sin parar.</b> Mira, decide y actúa, una y otra vez.</li>
+            <li><b>El orden de las reglas cambia el resultado.</b> Si dos reglas se cumplen a la vez, gana la primera.</li>
+          </ol>
+        </div>
+
+        <h3>🗣️ Secuencia explicativa (pizarrón, 15 min)</h3>
+        <ol>
+          <li><b>Un juego es un conjunto de reglas (3 min):</b> «Cuando presionas la flecha, el auto avanza.»</li>
+          <li><b>El ciclo del juego (4 min):</b> dibujar el ciclo de abajo en el pizarrón.</li>
+          <li><b>SI / SINO (4 min):</b> escribir 3 reglas de un auto: una con SI, otra con SINO.</li>
+          <li><b>El orden importa (4 min):</b> «Hay semáforo en rojo y una patrulla atrás. ¿Qué hace el auto primero?»</li>
+        </ol>
+        <pre>
+   ┌──────────► MIRAR   (¿qué teclas o eventos hay?)
+   │               │
+   │               ▼
+   │            DECIDIR (SI ... ENTONCES ... SINO)
+   │               │
+   │               ▼
+   └────────── ACTUAR  (el auto avanza, suena el claxon)
+        </pre>
+
+        <h3>💻 Estaciones con computadora (opcional, 2 equipos)</h3>
+        <ul>
+          <li><b>Herramienta:</b> Scratch en el navegador, <i>scratch.mit.edu/projects/editor</i>. No requiere instalación. Guardar requiere cuenta, así que no dependan de guardar.</li>
+          <li><b>Preparación (antes de clase):</b> abrir el editor en las 2 computadoras y probar un proyecto vacío con las flechas del teclado.</li>
+          <li><b>Rotación:</b> 2 equipos a la vez, cada turno de 10–12 min. Mientras tanto, el resto del grupo trabaja en la ficha impresa.</li>
+          <li><b>Si no hay internet o no alcanza el tiempo:</b> la ficha cubre el mismo concepto y la clase sigue igual.</li>
+        </ul>
+
+        <h3>🧰 Materiales</h3>
+        <ul>
+          <li>Pizarrón, plumones y borrador.</li>
+          <li>Tarjetas de colores: rojo, verde y amarillo (una de cada color por grupo, más repuestos).</li>
+          <li>Sillas o conos para marcar la pista, y cinta adhesiva para el piso.</li>
+          <li>2 computadoras con Scratch (opcional) y proyector o pantalla para la demostración.</li>
+          <li>Fichas impresas (archivo <b>material.html</b>) y lápices.</li>
+        </ul>
+
+        <div class="box">
+          <h3>⚠️ Nota para el docente</h3>
+          <p>Hoy no se arma circuito. Guarden el kit de Arduino y protoboard para la siguiente sesión, así el espacio queda libre y los niños no se distraen con el hardware.</p>
+          <p><b>Excepción:</b> si a un grupo le sobra tiempo o la sesión se queda corta, usa el <b>Plan B: Arduino</b> (última pestaña). Es una actividad de 25–30 min que conecta con el tema del día.</p>
+        </div>
+      </section>
+
+      <!-- GRUPO 5-7 AÑOS -->
+      <section id="a" style="--c: #f59e0b">
+        <h2>⭐ 5–7 años: El Personaje de Colores</h2>
+        <div class="wrap">
+          <table class="tl">
+            <tr><th>Min</th><th>Etapa</th><th>Acción docente</th></tr>
+            <tr><td>0–10</td><td>🎭 Simón dice programador</td><td>Un niño da órdenes con reglas: «SI levantas la mano derecha, ENTONCES aplaude». Explica que eso es una regla de tipo SI / ENTONCES.</td></tr>
+            <tr><td>10–20</td><td>📖 Pizarrón: las reglas del personaje</td><td>Dibujar un personaje con 3 reglas: SI tarjeta <b>VERDE</b> ENTONCES camina. SI tarjeta <b>ROJA</b> ENTONCES se para. SI tarjeta <b>AMARILLA</b> ENTONCES brinca.</td></tr>
+            <tr><td>20–45</td><td>🟥🟩🟨 Dinámica: Personaje de colores</td><td>Un niño es el personaje. El docente levanta una tarjeta cada 5 segundos y el personaje sigue la regla. Cuando se equivoca, se dice «¡bug!» y se corrige la regla. Luego rotan roles.</td></tr>
+            <tr><td>45–55</td><td>🤸 Descanso</td><td>10 minutos de pausa, agua y estiramiento.</td></tr>
+            <tr><td>55–75</td><td>✏️ Ficha: Mis reglas de juego</td><td>Completar las reglas con dibujos y dibujar su personaje favorito.</td></tr>
+            <tr><td>75–85</td><td>💻 Demostración (opcional)</td><td>En el proyector: tecla flecha derecha → el gato camina. Los niños dictan qué regla agregar; el docente la escribe en Scratch.</td></tr>
+            <tr><td>85–90</td><td>🏆 Cierre</td><td>Cada niño dice una regla de su personaje en voz alta.</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>🔍 Detalle del calentamiento</h3>
+          <p>El docente da 3 órdenes en forma de regla. Si un niño hace algo distinto a lo indicado, el grupo dice «¡bug!». Preguntar: «¿Qué regla hay que cambiar para que lo haga bien?»</p>
+        </div>
+      </section>
+
+      <!-- GRUPO 7-9 AÑOS -->
+      <section id="b" style="--c: #16a34a">
+        <h2>🚀 7–9 años: Reglas de la Ciudad y el Bug del Patrulla</h2>
+        <div class="wrap">
+          <table class="tl">
+            <tr><th>Min</th><th>Etapa</th><th>Acción docente</th></tr>
+            <tr><td>0–10</td><td>🤖 Robot de pasillo</td><td>Un programador escribe 4 instrucciones en tarjetas. El robot (otro niño) las sigue al pie de la letra. Una instrucción está mal: el equipo debe encontrarla.</td></tr>
+            <tr><td>10–25</td><td>🧠 Teoría: SI, SINO y orden de reglas</td><td>Escribir 3 reglas en el pizarrón con SI y SINO. Preguntar: «¿Qué pasa si el semáforo está en rojo y también hay una patrulla atrás?». Conclusión: <b>la primera regla que se cumple gana</b>.</td></tr>
+            <tr><td>25–45</td><td>🚦 Simulador de tráfico</td><td>El docente dicta eventos rápidos («Semáforo en rojo», «Patrulla atrás con sirena», «Calle libre y Nitro»). Los niños actúan como autos aplicando las reglas en orden. Quien se equivoca pasa a corregir la regla.</td></tr>
+            <tr><td>45–55</td><td>🤸 Descanso</td><td>10 minutos de pausa.</td></tr>
+            <tr><td>55–80</td><td>🐛 Ficha impresa y estación de computadora</td><td>Ficha: tabla SI / SINO y «Cazador de Bugs». Mientras tanto, 2 equipos rotan en Scratch (10–12 min cada turno): auto que avanza con flechas y avisa al tocar el borde con <i>si tocando borde → decir</i>. Archivo listo: <b>scratch/7-9_auto_bordes.sb3</b>.</td></tr>
+            <tr><td>80–90</td><td>🏆 Cierre</td><td>Compartir cómo arreglaron el bug de la patrulla y proponer una regla nueva para la ciudad.</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>💻 Bloques de Scratch sugeridos (7–9)</h3>
+          <pre>cuando se presiona bandera verde
+por siempre
+  si tecla [flecha derecha] presionada?
+    cambiar x por 10
+  si tocando [borde]? entonces
+    decir "¡Ya llegué al borde!"</pre>
+        </div>
+      </section>
+
+      <!-- GRUPO 9-11 AÑOS -->
+      <section id="c" style="--c: #9333ea">
+        <h2>⚙️ 9–11 años: Variables, Estrellas y Nitro</h2>
+        <div class="wrap">
+          <table class="tl">
+            <tr><th>Min</th><th>Etapa</th><th>Acción docente</th></tr>
+            <tr><td>0–10</td><td>💻 Arquitectura del juego</td><td>Pizarrón con 3 piezas: <b>variables</b> (<code>estrellas</code>, <code>gasolina</code>), <b>condicionales</b> (SI / SINO) y <b>el ciclo del juego</b> (<code>MIENTRAS el juego esté activo</code>, que se repite decenas de veces por segundo).</td></tr>
+            <tr><td>10–25</td><td>🧠 Análisis: variables y reglas</td><td>Una variable es una caja con nombre que guarda un valor. Mostrar el código de estrellas de la ficha y preguntar: «¿Qué pasa cuando <code>estrellas</code> vale 2?». Discutir el hueco de diseño.</td></tr>
+            <tr><td>25–45</td><td>📍 Batalla en el minimapa</td><td>Dibujar cuadrícula de 0 a 10 en X y Y. Dos equipos: fugitivo y patrullas. Reglas: cada patrulla avanza 1 cuadra por turno, y solo en línea recta. Calcular la distancia en cuadras para interceptar.</td></tr>
+            <tr><td>45–55</td><td>🤸 Descanso</td><td>10 minutos de pausa.</td></tr>
+            <tr><td>55–80</td><td>📝 Ficha impresa y estación de computadora</td><td>Ficha: código de estrellas, distancia con función y pseudocódigo del Nitro. Mientras tanto, 2 equipos rotan en Scratch (10–12 min cada turno) programando el Nitro con una variable <code>gasolina</code>.</td></tr>
+            <tr><td>80–90</td><td>🎤 Pitch de mecánica</td><td>Cada pareja presenta una mecánica original e indica qué variable, condicional y bucle usa.</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>💻 Bloques de Scratch sugeridos (9–11)</h3>
+          <pre>cuando se presiona bandera verde
+ocultar variable [gasolina]
+poner [gasolina] en 100
+por siempre
+  si tecla [espacio] presionada? entonces
+    si (gasolina &gt; 20) entonces
+      cambiar x por 20
+      cambiar [gasolina] por -20
+    si no
+      decir "¡Sin gasolina!"</pre>
+          <p>Después de que funcione, pedir que cambien el 20 por otro número y expliquen qué cambia.</p>
+        </div>
+      </section>
+
+      <!-- PLAN B: ARDUINO -->
+      <section id="d" style="--c: #dc2626">
+        <h2>🔌 Plan B: El Nitro de verdad (25–30 min)</h2>
+        <p>
+          Usa esta actividad solo si sobra tiempo o si el grupo terminó muy rápido las fichas. Construyen en físico el
+          mismo botón de Nitro que programaron en papel: <b>SI presiono el botón, ENTONCES se enciende el LED verde</b>
+          (y el rojo se apaga). Es el puente perfecto: la regla SI / SINO de la ficha ahora mueve luz real.
+        </p>
+
+        <div class="box">
+          <h3>🧰 Materiales por equipo (2–3 niños)</h3>
+          <ul>
+            <li>1 Arduino UNO + cable USB de datos (probar en las 2 computadoras).</li>
+            <li>1 protoboard.</li>
+            <li>1 pulsador de 4 patas.</li>
+            <li>1 LED verde y 1 LED rojo.</li>
+            <li>2 resistencias de 220 Ω.</li>
+            <li>Cables: 1 azul (pin 8, botón), 1 verde (pin 5), 1 amarillo (pin 6), 3 negros (GND).</li>
+          </ul>
+        </div>
+
+        <h3>🛠️ Armado paso a paso (USB desconectado)</h3>
+        <ol>
+          <li><b>Botón:</b> cruzando la zanja central, igual que en la sesión 6. Cable <b>azul</b> del pin <b>8</b> a una pata; cable <b>negro</b> de la pata opuesta al riel (−).</li>
+          <li><b>LED verde:</b> pata larga (+) a una columna libre; cable <b>verde</b> del pin <b>5</b> a esa columna. Pata corta (−) a una resistencia de 220 Ω y esta al riel (−).</li>
+          <li><b>LED rojo:</b> igual, pero con cable <b>amarillo</b> del pin <b>6</b> y su propia resistencia de 220 Ω al riel (−).</li>
+          <li><b>Tierra:</b> cable <b>negro</b> del GND del Arduino al riel (−).</li>
+          <li>Revisión del docente antes de conectar el USB.</li>
+        </ol>
+
+        <div class="wrap">
+          <table class="l">
+            <tr><th>Pin</th><th>Componente</th><th>Cable</th></tr>
+            <tr><td>Pin 8</td><td>Botón (Nitro)</td><td>Azul</td></tr>
+            <tr><td>Pin 5</td><td>LED verde</td><td>Verde</td></tr>
+            <tr><td>Pin 6</td><td>LED rojo</td><td>Amarillo</td></tr>
+            <tr><td>GND</td><td>Riel (−)</td><td>Negro</td></tr>
+          </table>
+        </div>
+
+        <h3>💻 Código (cargar en las 2 computadoras)</h3>
+        <p>Copia el archivo <b>planb_nitro.ino</b> de esta carpeta, o pégalo desde la guía impresa. El docente carga el código por turnos, como en la sesión 6.</p>
+        <pre>
+const int PIN_BOTON = 8;
+const int PIN_VERDE = 5;
+const int PIN_ROJO  = 6;
+
+void setup() {
+  pinMode(PIN_BOTON, INPUT_PULLUP);
+  pinMode(PIN_VERDE, OUTPUT);
+  pinMode(PIN_ROJO,  OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(PIN_BOTON) == LOW) {
+    digitalWrite(PIN_VERDE, HIGH);
+    digitalWrite(PIN_ROJO,  LOW);
+  } else {
+    digitalWrite(PIN_VERDE, LOW);
+    digitalWrite(PIN_ROJO,  HIGH);
+  }
+}</pre>
+
+        <h3>🧑‍🏫 Cómo dirigirla (5 min de charla + 20 min de armado y juego)</h3>
+        <ol>
+          <li><b>Conectar con la clase:</b> «En la ficha escribieron SI hay gasolina ENTONCES Turbo. Hoy el gasómetro es un botón de verdad.»</li>
+          <li><b>Leer el código juntos:</b> señalar el <code>if / else</code>: es la misma regla SI / SINO de la ficha. LOW significa botón presionado (ya lo vieron).</li>
+          <li><b>Armar y probar.</b> Con el botón sin presionar, el LED rojo indica «sin Nitro».</li>
+          <li><b>Juego de carreras:</b> dos equipos compiten: quien mantenga el Nitro presionado más tiempo sin soltar, gana. Cuenta la regla: <b>SI presiono ENTONCES verde, SINO rojo</b>.</li>
+        </ol>
+
+        <h3>🎚️ Variantes por edad</h3>
+        <ul>
+          <li><b>5–7:</b> solo ensamblan con la tabla de colores y juegan al botón. El docente carga el código.</li>
+          <li><b>7–9:</b> además cambian qué LED enciende cada rama (intercambiar verde y rojo en el código y predecir el resultado antes de cargar).</li>
+          <li><b>9–11:</b> agregan el buzzer en el pin 3 (como en la sesión 6) dentro de la rama del SI, con <code>tone(3, 440, 100);</code> y el <code>noTone(3);</code> en la rama del SINO.</li>
+        </ul>
+
+        <h3>🕵️ Diagnóstico rápido</h3>
+        <div class="wrap">
+          <table class="l">
+            <tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr>
+            <tr><td>LED siempre encendido del mismo color</td><td>Botón no cruza la zanja</td><td>Girarlo 90°</td></tr>
+            <tr><td>No enciende nada</td><td>GND suelto o LED al revés</td><td>Revisar riel (−) y patas larga/corta</td></tr>
+            <tr><td>Puerto no aparece</td><td>Cable USB de solo carga</td><td>Usar cable de datos</td></tr>
+          </table>
+        </div>
+
+        <div class="box">
+          <h3>⏱️ Si el tiempo apura</h3>
+          <p>Deja armado <b>un solo circuito demostrativo</b> y que los niños solo cambien cables del LED entre ramas. La idea clave (SI / SINO moviendo cosas reales) se enseña igual.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function showTab(id, btn) {
+        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("on"));
+        document.querySelectorAll("section").forEach((s) => s.classList.remove("on"));
+        btn.classList.add("on");
+        document.getElementById(id).classList.add("on");
+      }
+    </script>
+  </body>
+</html>

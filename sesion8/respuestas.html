@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Respuestas para el docente - Programar un Videojuego (Sesión 8)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+      body { background: #ffffff; color: #0f172a; line-height: 1.45; padding: 1.2rem; }
+      main { max-width: 800px; margin: 0 auto; }
+      h1 { font-size: 1.5rem; color: #0284c7; text-align: center; margin-bottom: 0.2rem; }
+      .sub { text-align: center; color: #475569; font-weight: bold; margin-bottom: 1.2rem; }
+      .aviso { background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 1rem; }
+      h2 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; padding-bottom: 0.2rem; border-bottom: 2px solid #cbd5e1; }
+      .a5 h2 { color: #b45309; }
+      .a7 h2 { color: #15803d; }
+      .a9 h2 { color: #7e22ce; }
+      table { border-collapse: collapse; width: 100%; margin: 0.4rem 0; }
+      th, td { border: 1px solid #64748b; padding: 0.45rem; text-align: left; vertical-align: top; }
+      th { background: #f1f5f9; }
+      pre { background: #1e293b; color: #f8fafc; padding: 0.7rem; border-radius: 6px; font-size: 0.85rem; white-space: pre-wrap; margin: 0.4rem 0; }
+      ul { margin-left: 1.2rem; }
+      .nota { color: #475569; font-style: italic; }
+      .pr { text-align: center; margin: 1rem 0; }
+      .pr button { font-size: 1rem; font-weight: bold; padding: 0.6rem 1.2rem; background: #f59e0b; border: none; color: #fff; border-radius: 8px; cursor: pointer; }
+      @media print { .pr { display: none; } body { padding: 0; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🔑 Respuestas para el docente</h1>
+      <div class="sub">Programar un Videojuego (Sesión 8)</div>
+      <div class="pr"><button onclick="window.print()">🖨️ Imprimir respuestas</button></div>
+
+      <div class="aviso">
+        <b>Solo para el docente.</b> No imprimir junto con las fichas de los alumnos.
+      </div>
+
+      <section class="a5">
+        <h2>⭐ 5–7 años (material.html, hoja 1)</h2>
+        <table>
+          <tr><th>Pregunta</th><th>Respuesta</th></tr>
+          <tr><td>1. Tarjeta verde</td><td>Camina</td></tr>
+          <tr><td>1. Tarjeta roja</td><td>Se para</td></tr>
+          <tr><td>1. Tarjeta amarilla</td><td>Brinca</td></tr>
+          <tr><td>2. Tarjeta roja</td><td>Se para</td></tr>
+          <tr><td>2. Tarjeta verde</td><td>Camina</td></tr>
+          <tr><td>3. Dibujo y regla nueva</td><td>Respuesta abierta. Aceptar cualquier regla con la forma «SI ... ENTONCES ...».</td></tr>
+        </table>
+        <p class="nota">Si un niño pone algo distinto, pregúntale qué regla usó. Lo importante es que la regla tenga SI y ENTONCES.</p>
+      </section>
+
+      <section class="a7">
+        <h2>🚀 7–9 años (material.html, hoja 2)</h2>
+        <h3>1. Reglas del auto</h3>
+        <table>
+          <tr><th>¿Qué ve el auto?</th><th>Instrucción</th></tr>
+          <tr><td>Semáforo en rojo</td><td><b>SI</b> ves luz roja <b>ENTONCES</b> Frenar()</td></tr>
+          <tr><td>Patrulla atrás con sirena</td><td><b>SI</b> hay patrulla atrás <b>ENTONCES</b> Acelerar()</td></tr>
+          <tr><td>Calle libre y tecla Nitro</td><td><b>SI</b> presionas Nitro <b>ENTONCES</b> Turbo() (o Acelerar() con más fuerza)</td></tr>
+          <tr><td>Ningún peligro al frente</td><td><b>SINO</b> Avanzar()</td></tr>
+        </table>
+        <h3>2. ¿Qué regla va primero?</h3>
+        <p>
+          El auto hace <b>Frenar()</b>, porque la regla del semáforo rojo está primero y se cumple. La patrulla no alcanza a actuar.
+          Idea clave: <b>la primera regla que se cumple gana</b>. Esto es un <b>SI / SINO SI / SINO</b> en cadena.
+        </p>
+        <h3>3. Cazador de bugs</h3>
+        <p><b>A)</b> El código asigna <code>ROJO</code> a <code>Semaforo</code> en vez de comparar. La condición siempre se vuelve verdadera, así que el auto frena siempre y nunca avanza con luz verde.</p>
+        <p><b>B)</b> <code>SI (Semaforo == ROJO) {</code></p>
+        <p class="nota">Explicar la diferencia: <code>=</code> guarda un valor, <code>==</code> pregunta si son iguales.</p>
+      </section>
+
+      <section class="a9">
+        <h2>⚙️ 9–11 años (material.html, hoja 3)</h2>
+        <h3>1. Sistema de búsqueda</h3>
+        <p><b>A)</b> Con 2 estrellas no se cumple ninguna condición del <code>if / else if</code>. El juego no envía ninguna patrulla, así que el jugador escapa sin consecuencias. Es un hueco de diseño.</p>
+        <p><b>B)</b> Ejemplo de respuesta válida:</p>
+        <pre>else if (estrellas == 2) {
+    enviarPatrullaNormal();
+}</pre>
+        <p><b>Línea de nivel 5 (ejemplo):</b> <code>enviarEjercito();</code> (cualquier respuesta creativa es válida).</p>
+
+        <h3>2. Distancia en el minimapa</h3>
+        <ul>
+          <li>Cuadras en X: <b>4</b> (de 2 a 6)</li>
+          <li>Cuadras en Y: <b>3</b> (de 1 a 4)</li>
+          <li>Mínimo total: <b>7</b></li>
+        </ul>
+        <p>Función:</p>
+        <pre>int distancia(int x1, int y1, int x2, int y2) {
+    return abs(x2 - x1) + abs(y2 - y1);
+}</pre>
+        <p class="nota">Esta suma se llama distancia Manhattan. Un auto solo puede moverse en horizontal o vertical, así que no puede ir en diagonal.</p>
+
+        <h3>3. Reto de Nitro</h3>
+        <pre>SI gasolina &gt; 20 ENTONCES
+    velocidad = velocidad + 20
+    gasolina = gasolina - 20
+SINO
+    mostrar "¡Sin gasolina!"</pre>
+        <p class="nota">Otras formas válidas: con el mismo orden de SI y SINO, o con <code>if / else</code>. Lo importante es que el Nitro solo cambie la velocidad cuando hay gasolina.</p>
+      </section>
+    </main>
+  </body>
+</html>

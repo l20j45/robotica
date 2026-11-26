@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Materiales y Fichas Imprimibles - Tu Primer Programa en Scratch (Sesión 9)</title>
+    <style>
+      @page { size: letter portrait; margin: 1.2cm; }
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+      body { background: #ffffff; color: #0f172a; line-height: 1.4; padding: 1rem; }
+      .page {
+        width: 100%; max-width: 800px; margin: 0 auto 2rem auto; padding: 1.5rem;
+        border: 2px dashed #cbd5e1; border-radius: 12px; page-break-after: always;
+      }
+      .no-print-bar {
+        background: #0284c7; color: #ffffff; padding: 1rem; text-align: center; margin-bottom: 1.5rem; border-radius: 8px;
+      }
+      .no-print-bar button {
+        font-size: 1rem; font-weight: bold; padding: 0.6rem 1.2rem; background: #f59e0b;
+        border: none; color: #ffffff; border-radius: 8px; cursor: pointer;
+      }
+      h1 { font-size: 1.4rem; color: #0284c7; text-align: center; text-transform: uppercase; margin-bottom: 0.2rem; }
+      h2 { font-size: 1.1rem; color: #334155; margin: 0.8rem 0 0.4rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 0.2rem; }
+      .subtitle { text-align: center; font-weight: bold; color: #475569; margin-bottom: 1rem; }
+      .info-box {
+        border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; justify-content: space-between;
+      }
+      .card { border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border: 2px solid #e2e8f0; }
+      .c-a { border-color: #f59e0b; background: #fffbeb; }
+      .c-b { border-color: #16a34a; background: #f0fdf4; }
+      .c-c { border-color: #9333ea; background: #faf5ff; }
+      table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+      th, td { border: 1px solid #64748b; padding: 0.5rem; text-align: center; }
+      th { background: #f1f5f9; }
+      .line { border-bottom: 1px solid #0f172a; display: inline-block; min-width: 180px; }
+      pre { background: #1e293b; color: #f8fafc; padding: 0.8rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; }
+      .blk {
+        display: inline-block; border: 1px solid #0f172a; border-radius: 8px; padding: 0.25rem 0.7rem;
+        margin: 0.2rem; font-size: 0.9rem; background: #ffffff;
+      }
+      .cut { border-top: 1px dashed #94a3b8; margin: 1rem 0 0; padding-top: 0.5rem; font-size: 0.85rem; color: #475569; }
+      ul { margin-left: 1.2rem; }
+      @media print {
+        .no-print-bar { display: none; }
+        body { padding: 0; }
+        .page { border: none; padding: 0; margin: 0; width: 100%; max-width: 100%; page-break-after: always; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="no-print-bar">
+      <span>Documento listo para impresión. Haz clic aquí: </span>
+      <button onclick="window.print()">🖨️ Imprimir Fichas</button>
+    </div>
+
+    <!-- HOJA 0: MATERIALES Y PREPARACIÓN -->
+    <div class="page">
+      <h1>🧰 Preparación de la Sesión</h1>
+      <div class="subtitle">Tu Primer Programa en Scratch (Sesión 9)</div>
+
+      <div class="card" style="border-color: #0284c7; background: #f0f9ff">
+        <h2>📦 Materiales</h2>
+        <ul>
+          <li>2 computadoras con el navegador abierto en <b>scratch.mit.edu/projects/editor</b> (idioma en español, icono de globo).</li>
+          <li>Proyector o pantalla para la demostración.</li>
+          <li>Fichas impresas (una por niño) y lápices.</li>
+          <li>Opcional: tarjetas de bloques recortadas (última hoja de este documento), cinta adhesiva.</li>
+          <li>El kit de Arduino se queda guardado: hoy no se usa.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>✅ Revisión antes de clase</h2>
+        <ul>
+          <li>Abrir en las 2 computadoras los archivos <b>sesion9/scratch/*.sb3</b> (Archivo → Cargar desde tu computadora) y probarlos una vez.</li>
+          <li>Confirmar que el editor está en español y que las flechas del teclado funcionan.</li>
+          <li>Si la extensión Lápiz no aparece al abrir el proyecto de 9–11, agregarla con el botón «Extensión».</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HOJA 1: FICHA 5-7 AÑOS -->
+    <div class="page">
+      <h1>🐱 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">La Receta del Gato (5–7 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-a">
+        <h2>🍳 1. Ordena la receta</h2>
+        <p>La receta de galletas quedó desordenada. Escribe el número 1, 2, 3 y 4 en el orden correcto:</p>
+        <table>
+          <tr><td>Comer las galletas 🍪</td><td style="width:70px">___</td></tr>
+          <tr><td>Hornear 10 minutos 🔥</td><td>___</td></tr>
+          <tr><td>Amasar la masa 🥣</td><td>___</td></tr>
+          <tr><td>Mezclar harina y huevo 🥚</td><td>___</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-a">
+        <h2>🧩 2. Numera los bloques del gato</h2>
+        <p>El programa del gato se ejecuta de arriba hacia abajo. Numera qué bloque corre primero, segundo y tercero:</p>
+        <pre>cuando se presiona bandera verde
+   mover 60 pasos          ( ___ )
+   decir "¡Hola!" 2 seg    ( ___ )
+   girar 90 grados         ( ___ )</pre>
+      </div>
+
+      <div class="card c-a">
+        <h2>🎨 3. Tu propia fila de bloques</h2>
+        <p>Escribe 3 pasos para tu gato (puedes dibujar el bloque):</p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+    </div>
+
+    <!-- HOJA 2: FICHA 7-9 AÑOS -->
+    <div class="page">
+      <h1>🐱 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">La Coreografía Programada (7–9 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-b">
+        <h2>🔮 1. ¿Dónde queda el gato? (predice antes de ejecutar)</h2>
+        <p>El gato está en el centro mirando hacia la derecha ➡️. Este es su programa:</p>
+        <pre>cuando se presiona bandera verde
+   mover 60 pasos
+   girar ↻ 90 grados
+   mover 60 pasos</pre>
+        <p><b>A) ¿Hacia dónde termina mirando?</b></p>
+        <p>[ &nbsp; ] Arriba ⬆️ &nbsp;&nbsp; [ &nbsp; ] Abajo ⬇️ &nbsp;&nbsp; [ &nbsp; ] Derecha ➡️ &nbsp;&nbsp; [ &nbsp; ] Izquierda ⬅️</p>
+        <p><b>B) Si intercambiamos los bloques (girar primero, luego avanzar, girar, avanzar), ¿termina en el mismo lugar?</b></p>
+        <p>[ &nbsp; ] Sí &nbsp;&nbsp;&nbsp; [ &nbsp; ] No &nbsp;&nbsp;&nbsp; ¿Por qué? <span class="line" style="min-width: 220px;"></span></p>
+      </div>
+
+      <div class="card c-b">
+        <h2>🐛 2. Arregla la coreografía</h2>
+        <p>El programador quería un cuadrado pequeño, pero escribió los bloques en desorden. Numera el orden correcto:</p>
+        <table>
+          <tr><td>girar ↻ 90 grados</td><td style="width:70px">___</td></tr>
+          <tr><td>repetir 4 veces → mover 60 pasos</td><td>___</td></tr>
+          <tr><td>cuando se presiona bandera verde</td><td>___</td></tr>
+          <tr><td>decir "¡Terminé!"</td><td>___</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-b">
+        <h2>🎭 3. Tu coreografía (para que otra pareja la ejecute)</h2>
+        <p>Escribe 6 pasos exactos para tu "gato humano". Sin ayuda extra: quien la ejecute solo puede hacer lo que dice la fila.</p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+    </div>
+
+    <!-- HOJA 3: FICHA 9-11 AÑOS -->
+    <div class="page">
+      <h1>🐱 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">Figuras con REPETIR y Lápiz (9–11 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-c">
+        <h2>⚖️ 1. Programa largo contra programa corto</h2>
+        <p>Ambos programas dibujan lo mismo. Contesta:</p>
+        <pre>Programa A                      Programa B
+mover 100 pasos                 repetir 4 veces
+girar ↻ 90 grados                  mover 100 pasos
+mover 100 pasos                    girar ↻ 90 grados
+girar ↻ 90 grados
+mover 100 pasos
+girar ↻ 90 grados
+mover 100 pasos
+girar ↻ 90 grados</pre>
+        <ul>
+          <li>¿Cuántos bloques tiene el Programa A? <span class="line" style="min-width: 90px;"></span></li>
+          <li>¿Cuántos tiene el Programa B? <span class="line" style="min-width: 90px;"></span></li>
+          <li>Si el cuadrado falla y hay que corregir el tamaño, ¿en cuántos bloques tendrías que cambiar el 100 en cada programa? <span class="line" style="min-width: 90px;"></span></li>
+        </ul>
+      </div>
+
+      <div class="card c-c">
+        <h2>🔮 2. ¿Qué figura se dibuja? (predice antes de ejecutar)</h2>
+        <pre>repetir [ ? ] veces
+   mover 100 pasos
+   girar ↻ [ ? ] grados</pre>
+        <table>
+          <tr><th>Repetir</th><th>Giro</th><th>Mi predicción</th></tr>
+          <tr><td>3 veces</td><td>120°</td><td></td></tr>
+          <tr><td>4 veces</td><td>120°</td><td></td></tr>
+          <tr><td>6 veces</td><td>60°</td><td></td></tr>
+          <tr><td>5 veces</td><td>72°</td><td></td></tr>
+        </table>
+        <p style="margin-top: 0.5rem;"><b>Pregunta:</b> en una figura cerrada, ¿cuánto deben sumar todos los giros? <span class="line"></span></p>
+      </div>
+
+      <div class="card c-c">
+        <h2>⭐ 3. Tu figura secreta</h2>
+        <p>Inventa una figura y completa el programa. No le digas a tu compañero cuál es: que la adivine con los números.</p>
+        <pre>repetir [ ___ ] veces
+   mover [ ___ ] pasos
+   girar ↻ [ ___ ] grados</pre>
+        <p>¿La adivinó tu compañero? [ &nbsp; ] Sí &nbsp;&nbsp; [ &nbsp; ] No. La figura era: <span class="line"></span></p>
+      </div>
+    </div>
+
+    <!-- HOJA 4: TARJETAS DE BLOQUES (RECORTAR) -->
+    <div class="page">
+      <h1>✂️ Tarjetas de Bloques (recortar)</h1>
+      <div class="subtitle">Una hoja sirve para 1 o 2 equipos. Pegarlas en cartulina dura los hace durar todo el bloque.</div>
+      <div style="text-align:center; margin: 0.6rem 0;">
+        <span class="blk">🟨 cuando se presiona bandera verde</span>
+        <span class="blk">🟦 mover ___ pasos</span>
+        <span class="blk">🟦 girar ↻ ___ grados</span>
+        <span class="blk">🟦 girar ↺ ___ grados</span>
+        <span class="blk">🟪 decir «___»</span>
+        <span class="blk">🟪 esperar ___ segundos</span>
+        <span class="blk">🟧 repetir ___ veces</span>
+        <span class="blk">🟧 repetir para siempre</span>
+        <span class="blk">🟨 cuando se presiona tecla ___</span>
+        <span class="blk">🟫 tocar el borde?</span>
+        <span class="blk">⬜ [espacio en blanco — escribe tu propio paso]</span>
+        <span class="blk">⬜ [espacio en blanco — escribe tu propio paso]</span>
+      </div>
+      <div class="cut">Sugerencia: 1 juego por pareja. En la dinámica, la fila de tarjetas ES el programa: se lee de arriba hacia abajo y se ejecuta tal cual.</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Clase: Tu Primer Programa en Scratch (Sesión 9)</title>
+    <style>
+      :root {
+        --bg: #fff8e7;
+        --card: #fff;
+        --ink: #1e293b;
+        --sub: #475569;
+        --line: #e2e8f0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --ink: #f8fafc;
+          --sub: #94a3b8;
+          --line: #334155;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+        padding: 1rem;
+      }
+      main { max-width: 900px; margin: auto; }
+      h1 { font-size: 1.7rem; text-align: center; margin: 0.4rem 0 0.8rem; }
+      h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+      h3 { font-size: 1.05rem; margin: 0.9rem 0 0.3rem; color: var(--c); }
+      p, li { margin-bottom: 0.4rem; }
+      ul, ol { margin-left: 1.3rem; }
+      nav { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
+      nav button {
+        font: inherit; font-weight: bold; padding: 0.6rem 1rem; border-radius: 14px;
+        border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+      }
+      nav button.on { background: var(--c); color: #fff; border-color: var(--c); }
+      section {
+        display: none; background: var(--card); border: 1px solid var(--line);
+        border-top: 6px solid var(--c); border-radius: 20px; padding: 1.3rem;
+      }
+      section.on { display: block; }
+      .box { border: 2px dashed var(--c); border-radius: 14px; padding: 0.8rem 1rem; margin: 0.8rem 0; }
+      .wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; min-width: 320px; }
+      th, td { border: 2px solid var(--c); padding: 0.5rem; text-align: center; }
+      th { background: color-mix(in srgb, var(--c) 20%, transparent); }
+      .tl td:first-child { white-space: nowrap; font-weight: bold; }
+      .tl td:nth-child(3), .l td { text-align: left; }
+      pre { background: color-mix(in srgb, var(--c) 12%, transparent); border-radius: 10px; padding: 0.8rem; overflow-x: auto; font-size: 0.92rem; margin: 0.5rem 0; }
+      .pr { text-align: center; margin: 1rem 0; }
+      .pr button { font: inherit; padding: 0.5rem 1.2rem; border-radius: 12px; border: 0; background: #f59e0b; font-weight: bold; cursor: pointer; }
+      @media print {
+        nav, .pr, .noprint { display: none; }
+        section { display: block !important; break-after: page; border: 0; }
+        body { background: #fff; color: #000; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🐱 Guía Didáctica: Tu Primer Programa en Scratch</h1>
+      <nav>
+        <button class="on" style="--c: #0284c7" onclick="showTab('plan', this)">📋 Explicación y estaciones</button>
+        <button style="--c: #f59e0b" onclick="showTab('a', this)">⭐ 5–7 años</button>
+        <button style="--c: #16a34a" onclick="showTab('b', this)">🚀 7–9 años</button>
+        <button style="--c: #9333ea" onclick="showTab('c', this)">⚙️ 9–11 años</button>
+      </nav>
+
+      <!-- VISIÓN GENERAL -->
+      <section id="plan" class="on" style="--c: #0284c7">
+        <h2>📋 Visión General (1 h 30 min por grupo)</h2>
+        <p>
+          Empieza el bloque de programación. Hoy la idea central es: <b>el programa ejecuta los bloques en orden, de
+          arriba hacia abajo</b>. Todo lo que aprendieron en papel (reglas SI/ENTONCES, el orden importa) ahora se
+          construye con bloques reales que se pueden ver corriendo.
+        </p>
+
+        <div class="box">
+          <h3>🗺️ Este bloque dentro del curso (recomendación)</h3>
+          <p>Hoy arranca una serie de <b>4 sesiones de programación</b> antes de volver al hardware:</p>
+          <div class="wrap">
+            <table class="l">
+              <tr><th>Sesión</th><th>Tema</th><th>Concepto nuevo</th></tr>
+              <tr><td><b>9 (hoy)</b></td><td>Tu primer programa</td><td>Eventos y secuencias: los bloques corren en orden</td></tr>
+              <tr><td>10</td><td>Condicionales y colisiones</td><td>SI / SINO con sensores: tocando borde, teclas</td></tr>
+              <tr><td>11</td><td>Variables y bucles</td><td>Puntos, vidas y REPETIR; el juego gana velocidad</td></tr>
+              <tr><td>12</td><td>De Scratch a Arduino</td><td>El mismo programa traducido a C++; primer sketch con LED y botón</td></tr>
+            </table>
+          </div>
+          <p>
+            ¿Por qué 4 y no más? El robot final es la meta y la motivación del grupo. Con estas 4 sesiones ya tienen
+            todo el vocabulario que necesitan (secuencia, condicional, bucle, variable) y las siguientes sesiones de
+            Arduino usan esos conceptos con luz real. Con un grupo avanzado se puede comprimir a 3 sesiones.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>🧠 Tres ideas que deben quedarse hoy</h3>
+          <ol>
+            <li><b>Un programa es una fila de bloques.</b> Se ejecuta de arriba hacia abajo, uno por uno.</li>
+            <li><b>Todo programa empieza con un evento.</b> Al presionar la bandera verde, al tocar una tecla, al hacer clic en el personaje.</li>
+            <li><b>Si cambias el orden, cambia el resultado.</b> Girar antes de avanzar no es lo mismo que avanzar antes de girar.</li>
+          </ol>
+        </div>
+
+        <h3>🗣️ Secuencia explicativa (pizarrón + proyector, 15 min)</h3>
+        <ol>
+          <li><b>La fila de órdenes (4 min):</b> «¿Recuerdan la ficha del auto con flechas? Eso era una fila de órdenes. Scratch llama a cada orden un <b>bloque</b>.» Dibujar 3 cajas encadenadas con flecha.</li>
+          <li><b>El evento inicial (4 min):</b> mostrar en el proyector el bloque "cuando se presiona la bandera verde". «Es el interruptor de encendido del programa.»</li>
+          <li><b>Demostración en vivo (7 min):</b> armar delante de ellos: bandera → decir "¡Hola!" → avanzar 50 → girar 90. Ejecutar dos veces. Luego <b>cambiar el orden</b> (girar antes de avanzar) y preguntar antes de ejecutar: «¿Ahora por dónde irá el gato?»</li>
+        </ol>
+        <pre>
+  cuando se presiona bandera verde
+     decir "¡Hola!" por 2 segundos
+     mover 60 pasos
+     girar 90 grados
+        </pre>
+
+        <h3>💻 Estaciones con computadora (2 equipos)</h3>
+        <ul>
+          <li><b>Archivos listos:</b> abrir <b>sesion9/scratch/*.sb3</b> desde scratch.mit.edu (Archivo → Cargar desde tu computadora). No hace falta cuenta ni guardar.</li>
+          <li><b>5–7:</b> <b>5-7_gato_secuencia.sb3</b> — el gato saluda y hace una fila de 4 bloques en orden.</li>
+          <li><b>7–9:</b> <b>7-9_coreografia_repetir.sb3</b> — el gato dibuja un cuadrado pequeño caminando, con REPETIR 4 veces.</li>
+          <li><b>9–11:</b> <b>9-11_cuadrado_lapiz.sb3</b> — el gato dibuja un cuadrado de verdad con el lápiz y la extensión "Lápiz".</li>
+          <li><b>Reto de estación (todos):</b> cambiar un número y predecir qué pasará ANTES de ejecutar. Es la versión digital de "¿dónde quedará el gato?" de la ficha.</li>
+          <li><b>Rotación:</b> turnos de 10–12 min por pareja; el resto trabaja la ficha.</li>
+        </ul>
+
+        <h3>🧰 Materiales</h3>
+        <ul>
+          <li>Pizarrón, plumones, proyector o pantalla (muy recomendado hoy: el editor de Scratch en grande).</li>
+          <li>2 computadoras con el navegador abierto en scratch.mit.edu/projects/editor.</li>
+          <li>Tarjetas de bloques recortadas (opcionales, ver hoja 0 de material.html): son copias en papel de los bloques de Scratch, para armar programas en el piso o en la mesa.</li>
+          <li>Fichas impresas y lápices.</li>
+        </ul>
+
+        <div class="box">
+          <h3>⚠️ Nota para el docente</h3>
+          <p>
+            Guarda el kit de Arduino: hoy no se usa. La sesión 12 será el puente: ahí vuelve Arduino con el mismo
+            programa traducido. Si en la demostración el editor está en inglés, cámbialo abajo del editor (icono de
+            globo) a español; así los bloques coinciden con los nombres de la guía y la ficha.
+          </p>
+        </div>
+      </section>
+
+      <!-- GRUPO 5-7 AÑOS -->
+      <section id="a" style="--c: #f59e0b">
+        <h2>⭐ 5–7 años: La Receta del Gato</h2>
+        <div class="wrap">
+          <table class="tl">
+            <tr><th>Min</th><th>Etapa</th><th>Acción docente</th></tr>
+            <tr><td>0–10</td><td>🍳 Receta desordenada</td><td>En el pizarrón, una receta de galletas con los pasos en desorden. Los niños la ordenan. Conclusión: el orden importa, igual que en un programa.</td></tr>
+            <tr><td>10–20</td><td>🐱 Demostración</td><td>Proyector: armar la fila de bloques del gato (decir, mover, girar, mover) y ejecutarla. Luego ejecutarla al revés y comparar.</td></tr>
+            <tr><td>20–40</td><td>🧩 Dinámica: gatos programados</td><td>En parejas: uno arma con tarjetas de bloques una fila de 4 pasos (decir / aplaudir / girar / saltar). El otro ejecuta cada tarjeta en orden. Cambian roles. Si se salta un paso, es un bug.</td></tr>
+            <tr><td>40–50</td><td>🤸 Descanso</td><td>10 minutos de pausa.</td></tr>
+            <tr><td>50–75</td><td>✏️ Ficha + estación</td><td>Ficha: ordenar la receta del gato y numerar bloques. 2 parejas rotan por la computadora con <b>5-7_gato_secuencia.sb3</b>.</td></tr>
+            <tr><td>75–85</td><td>💻 Demostración grupal</td><td>Los niños dictan qué bloque agregar al final (una pata, un sonido) y el docente lo arma en el proyector.</td></tr>
+            <tr><td>85–90</td><td>🏆 Cierre</td><td>«¿Qué pasa si movemos el girar al principio?» Respuesta esperada: el gato camina para otro lado.</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>💻 Programa de la estación (5-7_gato_secuencia.sb3)</h3>
+          <pre>cuando se presiona bandera verde
+   decir "¡Hola! Voy paso por paso" por 2 segundos
+   mover 60 pasos
+   girar ↻ 90 grados
+   mover 60 pasos
+   decir "¡Listo! Seguí el orden" por 2 segundos</pre>
+        </div>
+      </section>
+
+      <!-- GRUPO 7-9 AÑOS -->
+      <section id="b" style="--c: #16a34a">
+        <h2>🚀 7–9 años: La Coreografía Programada</h2>
+        <div class="wrap">
+          <table class="tl">
+            <tr><th>Min</th><th>Etapa</th><th>Acción docente</th></tr>
+            <tr><td>0–10</td><td>🤖 Robot de fila</td><td>Un alumno es el robot: ejecuta una fila de 6 tarjetas en orden. Intercambiar una tarjeta de lugar y repetir: el resultado cambia.</td></tr>
+            <tr><td>10–25</td><td>🧠 Teoría: evento + secuencia</td><td>El evento es el encendido; la fila es el programa. Mostrar en el proyector el bloque REPETIR: «¿Prefieren 8 tarjetas o una sola que diga repetir 4 veces?»</td></tr>
+            <tr><td>25–45</td><td>🎭 Dinámica: coreografía</td><td>En parejas, escriben en la ficha una secuencia de 6 pasos para su "gato humano". Otra pareja la ejecuta tal cual, sin corregir. Si el resultado es gracioso, ahí está el bug y lo arreglan.</td></tr>
+            <tr><td>45–55</td><td>🤸 Descanso</td><td>10 minutos de pausa.</td></tr>
+            <tr><td>55–80</td><td>✏️ Ficha + estación</td><td>Ficha: predecir dónde queda el gato y arreglar la secuencia desordenada. 2 parejas rotan con <b>7-9_coreografia_repetir.sb3</b>.</td></tr>
+            <tr><td>80–90</td><td>🏆 Cierre</td><td>Comparar la fila de 8 bloques con la de 2 (REPETIR 4). «¿Cuál es más fácil de corregir si algo falla?»</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>💻 Programa de la estación (7-9_coreografia_repetir.sb3)</h3>
+          <pre>cuando se presiona bandera verde
+   decir "¡Repetir 4 veces: mover y girar!" por 2 segundos
+   repetir 4 veces
+      mover 60 pasos
+      girar ↻ 90 grados
+   decir "¡Terminé la coreografía!"</pre>
+        </div>
+      </section>
+
+      <!-- GRUPO 9-11 AÑOS -->
+      <section id="c" style="--c: #9333ea">
+        <h2>⚙️ 9–11 años: Dibujar Figuras con Lápiz</h2>
+        <div class="wrap">
+          <table class="tl">
+            <tr><th>Min</th><th>Etapa</th><th>Acción docente</th></tr>
+            <tr><td>0–10</td><td>📐 Figuras con cinta</td><td>Sobre el piso, un cuadrado con cinta. Un alumno lo recorre contando pasos y giros: 4 lados, 4 giros de 90°. Ese es exactamente el algoritmo del lápiz.</td></tr>
+            <tr><td>10–25</td><td>🧠 Teoría: REPETIR y ángulos</td><td>Tabla en el pizarrón: cuadrado → 4 lados y giros de 90°; triángulo → 3 y 120°; hexágono → 6 y 60°. Pregunta guía: «¿cuánto deben sumar todos los giros?» (360°).</td></tr>
+            <tr><td>25–45</td><td>🎯 Dinámica: robots geométricos</td><td>Equipos se turnan: uno dicta el programa (movió N pasos, giró M grados, repetir X) y otro lo ejecuta con pasos de verdad. El equipo que adivina primero qué figura se dibuja, gana.</td></tr>
+            <tr><td>45–55</td><td>🤸 Descanso</td><td>10 minutos de pausa.</td></tr>
+            <tr><td>55–80</td><td>✏️ Ficha + estación</td><td>Ficha: comparar el programa largo con el de REPETIR y predecir figuras. 2 parejas rotan con <b>9-11_cuadrado_lapiz.sb3</b> y prueban el hexágono.</td></tr>
+            <tr><td>80–90</td><td>🏆 Cierre</td><td>Cada pareja anuncia una figura nueva (gira 72°, repetir 5) y el docente la dibuja en el proyector si el tiempo lo permite.</td></tr>
+          </table>
+        </div>
+        <div class="box">
+          <h3>💻 Programa de la estación (9-11_cuadrado_lapiz.sb3)</h3>
+          <pre>cuando se presiona bandera verde
+   borrar todo            (categoría Lápiz)
+   bajar lápiz
+   repetir 4 veces
+      mover 100 pasos
+      girar ↻ 90 grados
+   subir lápiz
+   decir "¡Cuadrado listo con REPETIR!" por 2 segundos</pre>
+          <p>La extensión <b>Lápiz</b> se agrega con el botón de «Extensión» (abajo a la izquierda). Ya viene incluida en el archivo .sb3.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      function showTab(id, btn) {
+        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("on"));
+        document.querySelectorAll("section").forEach((s) => s.classList.remove("on"));
+        btn.classList.add("on");
+        document.getElementById(id).classList.add("on");
+      }
+    </script>
+  </body>
+</html>
