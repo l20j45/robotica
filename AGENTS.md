@@ -32,11 +32,13 @@ Materiales de un curso de robótica y electrónica para niños, impartido por Da
 - **Sesión 4**: serie y paralelo con pulsadores, lógica AND/OR.
 - **Sesión 5**: alarma con 2 botones en paralelo y buzzer activo.
 - **Sesión 6**: primer Arduino. Usaron botones en pines 8 y 9, buzzer pasivo en pin 3, `INPUT_PULLUP`, `digitalRead`, `LOW`/`HIGH`, `if`, `tone()`. Mencionaron arreglos y `for`.
-- **Sesión 7**: no existe en el repo. El programa la llama "Teclado analógico simple" (piano con pulsadores y red de resistencias). Si se dio, no quedó registrada aquí.
-- **Sesión 8**: dada. Programación sin electrónica (reglas SI/SINO, orden de reglas, ciclo del juego) + estaciones con Scratch + Plan B con Arduino.
+- **Sesión 7**: Motor DC, Botón e Inversión de Giro. Sí se dio (no estaba en la copia local): `sesion7/index.html`.
+- **Sesión 8**: dada. Programación sin electrónica (reglas SI/SINO, orden de reglas, ciclo del juego) + estaciones con Scratch + Plan B con Arduino, en `sesion8/sesion.html`.
 - **Sesión 9**: programada. Primera de un bloque de programación en Scratch (ver abajo).
 
-Discrepancia pendiente: `contenidoCurso/index.html` define la sesión 8 como "Almacenando energía" (condensador y temporizador de LED). La sesión 8 de este repo, en cambio, es una clase de programación sin electrónica. Confirmar con Daniel si la sesión 8 del programa se reemplazó o se movió.
+Discrepancias de numeración pendientes de confirmar con Daniel:
+- `contenidoCurso/index.html` define la sesión 8 como "Almacenando energía" (condensador y temporizador de LED), que no corresponde a ninguna de las dos sesiones 8 existentes.
+- El remoto tiene `sesion8/index.html` = "El Eco del Murciélago (HC-SR04)" (commit del 4-nov). La sesión de videojuegos (19-nov) también vive en `sesion8/`. En el portal `index.html` la de HC-SR04 es "Sesión 08" y la de videojuegos figura como "Sesión de Programación" para no duplicar el número. Confirmar cuál es la oficial y si el HC-SR04 se renumera.
 
 ## Bloque de programación (sesiones 9–12)
 
