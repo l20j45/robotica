@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Respuestas para el docente - Condicionales y Colisiones (Sesión 10)</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+      body { background: #ffffff; color: #0f172a; line-height: 1.45; padding: 1.2rem; }
+      main { max-width: 800px; margin: 0 auto; }
+      h1 { font-size: 1.5rem; color: #0284c7; text-align: center; margin-bottom: 0.2rem; }
+      .sub { text-align: center; color: #475569; font-weight: bold; margin-bottom: 1.2rem; }
+      .aviso { background: #fef2f2; border: 2px solid #ef4444; border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 1rem; }
+      h2 { font-size: 1.15rem; margin: 1.2rem 0 0.4rem; padding-bottom: 0.2rem; border-bottom: 2px solid #cbd5e1; }
+      .a5 h2 { color: #b45309; }
+      .a7 h2 { color: #15803d; }
+      .a9 h2 { color: #7e22ce; }
+      table { border-collapse: collapse; width: 100%; margin: 0.4rem 0; }
+      th, td { border: 1px solid #64748b; padding: 0.45rem; text-align: left; vertical-align: top; }
+      th { background: #f1f5f9; }
+      .nota { color: #475569; font-style: italic; }
+      .pr { text-align: center; margin: 1rem 0; }
+      .pr button { font-size: 1rem; font-weight: bold; padding: 0.6rem 1.2rem; background: #f59e0b; border: none; color: #fff; border-radius: 8px; cursor: pointer; }
+      @media print { .pr { display: none; } body { padding: 0; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>🔑 Respuestas para el docente</h1>
+      <div class="sub">Condicionales y Colisiones (Sesión 10)</div>
+      <div class="pr"><button onclick="window.print()">🖨️ Imprimir respuestas</button></div>
+
+      <div class="aviso">
+        <b>Solo para el docente.</b> No imprimir junto con las fichas de los alumnos.
+      </div>
+
+      <section class="a5">
+        <h2>⭐ 5–7 años (material.html, hoja 1)</h2>
+        <table>
+          <tr><th>Pregunta</th><th>Respuesta</th></tr>
+          <tr><td>1. Pared derecha</td><td>"➡️ DERECHA"</td></tr>
+          <tr><td>1. Pared arriba</td><td>"⬆️ ARRIBA"</td></tr>
+          <tr><td>1. Pared abajo</td><td>"⬇️ ABAJO"</td></tr>
+          <tr><td>1. Centro del salón</td><td>Ninguno: no toca el borde, el SI no se cumple. (Pregunta clave de la sesión.)</td></tr>
+          <tr><td>2. Regla</td><td>si tocando borde? entonces decir "¡Límite!" 1 seg. SINO: "seguir caminando" o similar.</td></tr>
+          <tr><td>3. Límite inventado</td><td>Abierta.</td></tr>
+        </table>
+      </section>
+
+      <section class="a7">
+        <h2>🚀 7–9 años (material.html, hoja 2)</h2>
+        <h3>1. Numera el programa del Auto</h3>
+        <table>
+          <tr><td>cuando se presiona bandera verde</td><td><b>1</b></td></tr>
+          <tr><td>por siempre</td><td><b>2</b></td></tr>
+          <tr><td>si tecla [flecha derecha] → cambiar x por 6</td><td><b>3</b></td></tr>
+          <tr><td>si tocando Gato? entonces</td><td><b>4</b></td></tr>
+          <tr><td>decir "¡Perdiste! ¡Se tocaron!" 2 seg</td><td><b>5</b></td></tr>
+          <tr><td>detener todo</td><td><b>6</b></td></tr>
+        </table>
+        <p class="nota">Los bloques 3–6 están DENTRO del "por siempre". Si alguien pone el "si tocando" fuera del por siempre, es el bug de la actividad 2: aprovecharlo como discusión.</p>
+        <h3>2. Cazador de bugs</h3>
+        <p><b>A)</b> El "si tocando borde" está FUERA del "por siempre". Al presionar la bandera, el gato está lejos del borde (la condición es falsa una única vez) y después nunca más se pregunta. El programa revisa el sensor solo 1 vez, no todo el tiempo.</p>
+        <p><b>B) Corregido:</b></p>
+        <pre>cuando se presiona bandera verde
+   por siempre
+      si tecla [flecha derecha]? entonces
+         cambiar x por 8
+      si tocando borde? entonces
+         decir "¡Límite!" 1 seg</pre>
+        <h3>3. La esquina</h3>
+        <p><b>A)</b> Salen <b>2</b> mensajes: la esquina toca el borde derecho Y el superior, así que se cumplen las dos condiciones.</p>
+        <p><b>B)</b> Primero "➡️ ¡LÍMITE DERECHA!" y luego "⬆️ ¡LÍMITE ARRIBA!", porque en el programa el SI de la derecha está escrito antes. Es el "orden de las reglas" de la sesión 8, reapareciendo.</p>
+      </section>
+
+      <section class="a9">
+        <h2>⚙️ 9–11 años (material.html, hoja 3)</h2>
+        <h3>1. Centro contra disfraz</h3>
+        <table>
+          <tr><th>Sprite</th><th>Ancho</th><th>Mitad</th><th>Límite del centro</th></tr>
+          <tr><td>Gato</td><td>80</td><td>40</td><td><b>200</b></td></tr>
+          <tr><td>Pelota</td><td>40</td><td>20</td><td><b>220</b></td></tr>
+          <tr><td>Auto</td><td>96</td><td>48</td><td><b>192</b></td></tr>
+          <tr><td>Inventado</td><td>—</td><td>—</td><td>240 − (ancho ÷ 2)</td></tr>
+        </table>
+        <p><b>Pregunta alto/ancho:</b> se frena antes en <b>arriba/abajo</b>, porque el límite vertical es 180 (más chico que 240) y un sprite alto tiene una mitad vertical grande. Ejemplo: el gato mide 80 de alto → frena en 180 − 40 = 140, exactamente el 140 del programa del explorador.</p>
+        <h3>2. Sistema de vidas</h3>
+        <pre>cuando se presiona bandera verde
+   poner [vidas] en [ 3 ]
+
+   por siempre
+      si tocando borde? entonces
+         cambiar [vidas] por ( -1 )
+         esperar 1 segundo        ← evita que un solo roce quite varias vidas
+
+      si &lt;[vidas] = [ 0 ]&gt; entonces
+         decir "¡PERDISTE!" por 2 segundos
+         detener todo</pre>
+        <p class="nota">La trampa del roce continuo: el "esperar 1 segundo" (o "esperar hasta que no toque el borde") impide que el contador baje en cascada en cada vuelta del por siempre. Aceptar cualquier solución que espere o que solo cuente 1 vez por contacto.</p>
+        <h3>3. Puente al robot</h3>
+        <table>
+          <tr><td>si tocando borde?</td><td><b>tocar el sensor de choque del carrito</b></td></tr>
+          <tr><td>tecla presionada?</td><td><b>digitalRead(botón) == LOW</b></td></tr>
+          <tr><td>cambiar x por 8</td><td><b>un motor que gira</b></td></tr>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

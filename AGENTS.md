@@ -94,14 +94,29 @@ Primera del bloque de programación (sesiones 9–12). Concepto central: el prog
   - `5-7_gato_secuencia.sb3`: el gato saluda y ejecuta una fila de 4 bloques en orden.
   - `7-9_coreografia_repetir.sb3`: el gato recorre un cuadrado pequeño con REPETIR 4 [mover 60, girar 90].
   - `9-11_cuadrado_lapiz.sb3`: cuadrado de 100 pasos dibujado con la extensión Lápiz (incluida en el .sb3).
-  - `extra_persecucion_2jugadores.sb3`: dos jugadores — el Gato con WASD y el Auto con flechas en una cancha verde con borde; al tocarse el Auto dice "¡Perdiste! ¡Se tocaron!" y se detiene todo (control_stop "all"). Servido de ejemplo para la sesión 10 (condicionales y colisiones: "si tocando Gato → perder").
-  - `extra_explorador_bordes.sb3`: Gato explorador con flechas que detecta QUÉ borde tocó (derecha/izquierda/arriba/abajo con posición x/y > o < umbral), dice el mensaje, cuenta los toques en la variable `bordes` (monitor visible). Una Pelota rebota sola con "rebotar si toca borde" + cambio de color: contraste entre detección manual y automática. Material de la sesión 10.
   Generados con script de Python; si Scratch no los abre, reconstruirlos con los bloques de `sesion.html`.
 
 Respuestas de referencia:
 - Ficha 5–7: receta 1-mezclar, 2-amasar, 3-hornear, 4-comer; bloques: decir(1), mover(2), girar(3).
 - Ficha 7–9: A) el gato termina mirando abajo; B) no, girar primero cambia la ruta. Orden de la coreografía: bandera(1), repetir(2), girar(3), decir(4) — el girar va DENTRO del repetir.
 - Ficha 9–11: A tiene 8 bloques y B tiene 3; cambiar tamaño: 4 cambios vs 1. Figuras: 3×120° triángulo; 4×120° triángulo con lado repetido; 6×60° hexágono; 5×72° pentágono. Los giros de una figura cerrada suman 360° (ángulo exterior).
+
+## Sesión 10: Condicionales y Colisiones
+
+Segunda del bloque de programación: sensores de Scratch + reglas SI/SINO. El paquete completo vive en `sesion10/`; los proyectos .sb3 se movieron desde `sesion9/scratch/` (antes `extra_*.sb3`).
+
+- `sesion10/sesion.html`: guía docente con pestañas. Demostración con el explorador de bordes; para 7–9 el bug en vivo del SI fuera del "por siempre"; para 9–11 el concepto centro-vs-disfraz (límite 200, no 240) y el sistema de vidas que llegará al robot.
+- `sesion10/material.html`: hoja 0 de preparación, fichas por grupo (mensajes por posición, numeración del programa de persecución, bug del SI fuera del ciclo, cálculo de límites por tamaño de disfraz, vidas en pseudocódigo, puente al robot con banco de palabras).
+- `sesion10/respuestas.html`: clave de respuestas solo para el docente.
+- `sesion10/scratch/explorador_bordes.sb3`: Gato con flechas que detecta QUÉ borde tocó (posición x > 200, x < -200, y > 140, y < -140), dice el mensaje y lo cuenta en la variable `bordes` (monitor visible). Una Pelota rebota sola con "rebotar si toca borde" + cambio de color.
+- `sesion10/scratch/persecucion_2jugadores.sb3`: Gato con WASD vs Auto con flechas; al tocarse el Auto dice "¡Perdiste! ¡Se tocaron!" y detiene todo (control_stop "all").
+  Generados con script de Python; si Scratch no los abre, reconstruirlos con los bloques de `sesion.html`.
+
+Respuestas de referencia:
+- Ficha 7–9, bug: el "si tocando borde" está fuera del "por siempre" y solo se pregunta una vez; corregido va dentro del ciclo, después del movimiento.
+- Ficha 7–9, esquina superior derecha: 2 mensajes, primero DERECHA y luego ARRIBA (el orden de las reglas decide).
+- Ficha 9–11, límites del centro (240 − mitad del ancho): gato 80→200, pelota 40→220, auto 96→192. Sprite más alto que ancho frena antes en vertical (180 − mitad del alto); el gato (80 de alto) frena en 140, el valor del demo.
+- Ficha 9–11, vidas: poner vidas en 3; si tocando borde → cambiar vidas por -1 y esperar 1 segundo (evita descontar en cascada); si vidas = 0 → decir "¡PERDISTE!" y detener todo.
 
 ## Reglas al editar
 

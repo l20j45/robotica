@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Materiales y Fichas Imprimibles - Condicionales y Colisiones (Sesión 10)</title>
+    <style>
+      @page { size: letter portrait; margin: 1.2cm; }
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+      body { background: #ffffff; color: #0f172a; line-height: 1.4; padding: 1rem; }
+      .page {
+        width: 100%; max-width: 800px; margin: 0 auto 2rem auto; padding: 1.5rem;
+        border: 2px dashed #cbd5e1; border-radius: 12px; page-break-after: always;
+      }
+      .no-print-bar {
+        background: #0284c7; color: #ffffff; padding: 1rem; text-align: center; margin-bottom: 1.5rem; border-radius: 8px;
+      }
+      .no-print-bar button {
+        font-size: 1rem; font-weight: bold; padding: 0.6rem 1.2rem; background: #f59e0b;
+        border: none; color: #ffffff; border-radius: 8px; cursor: pointer;
+      }
+      h1 { font-size: 1.4rem; color: #0284c7; text-align: center; text-transform: uppercase; margin-bottom: 0.2rem; }
+      h2 { font-size: 1.1rem; color: #334155; margin: 0.8rem 0 0.4rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 0.2rem; }
+      .subtitle { text-align: center; font-weight: bold; color: #475569; margin-bottom: 1rem; }
+      .info-box {
+        border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; justify-content: space-between;
+      }
+      .card { border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border: 2px solid #e2e8f0; }
+      .c-a { border-color: #f59e0b; background: #fffbeb; }
+      .c-b { border-color: #16a34a; background: #f0fdf4; }
+      .c-c { border-color: #9333ea; background: #faf5ff; }
+      table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+      th, td { border: 1px solid #64748b; padding: 0.5rem; text-align: center; }
+      th { background: #f1f5f9; }
+      .line { border-bottom: 1px solid #0f172a; display: inline-block; min-width: 180px; }
+      pre { background: #1e293b; color: #f8fafc; padding: 0.8rem; border-radius: 6px; font-family: monospace; font-size: 0.85rem; white-space: pre-wrap; }
+      ul { margin-left: 1.2rem; }
+      .pos {
+        display: inline-block; width: 90px; height: 70px; border: 2px solid #92400e; border-radius: 8px;
+        background: #fef9c3; position: relative; margin: 0.25rem;
+      }
+      .pos span { position: absolute; font-size: 1.4rem; }
+      @media print {
+        .no-print-bar { display: none; }
+        body { padding: 0; }
+        .page { border: none; padding: 0; margin: 0; width: 100%; max-width: 100%; page-break-after: always; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="no-print-bar">
+      <span>Documento listo para impresión. Haz clic aquí: </span>
+      <button onclick="window.print()">🖨️ Imprimir Fichas</button>
+    </div>
+
+    <!-- HOJA 0: MATERIALES Y PREPARACIÓN -->
+    <div class="page">
+      <h1>🧰 Preparación de la Sesión</h1>
+      <div class="subtitle">Condicionales y Colisiones (Sesión 10)</div>
+
+      <div class="card" style="border-color: #0284c7; background: #f0f9ff">
+        <h2>📦 Materiales</h2>
+        <ul>
+          <li>2 computadoras con los proyectos abiertos: <b>sesion10/scratch/explorador_bordes.sb3</b> y <b>persecucion_2jugadores.sb3</b> (Archivo → Cargar desde tu computadora).</li>
+          <li>Proyector o pantalla.</li>
+          <li>Cinta adhesiva: rectángulo grande en el piso (dinámicas de 5–7 y 9–11).</li>
+          <li>Plumón o tiza para marcar "vidas" en las manos (9–11).</li>
+          <li>Fichas impresas y lápices.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>✅ Revisión antes de clase</h2>
+        <ul>
+          <li>Probar ambos proyectos: mover el gato a los 4 bordes y ver los mensajes; jugar una persecución completa.</li>
+          <li>Confirmar que el editor está en español (icono de globo).</li>
+          <li>Ensayar el bug en vivo del grupo 7–9: mover el "si tocando" fuera del "por siempre" y volver a armarlo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- HOJA 1: FICHA 5-7 AÑOS -->
+    <div class="page">
+      <h1>🚧 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">El Cuadrado Prohibido (5–7 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-a">
+        <h2>🏷️ 1. ¿Qué mensaje dirá el gato?</h2>
+        <p>El programa del gato: <b>SI</b> toca el borde de la derecha dice "➡️ DERECHA", el de arriba "⬆️ ARRIBA", el de abajo "⬇️ ABAJO" y el de la izquierda "⬅️ IZQUIERDA".</p>
+        <table>
+          <tr><th>¿Dónde está el gato?</th><th>Su mensaje</th></tr>
+          <tr><td>Junto a la pared de la derecha ➡️</td><td>______________________</td></tr>
+          <tr><td>Junto a la pared de arriba ⬆️</td><td>______________________</td></tr>
+          <tr><td>Junto a la pared de abajo ⬇️</td><td>______________________</td></tr>
+          <tr><td>En el centro del salón 🏠</td><td>______________________</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-a">
+        <h2>🧩 2. Completa la regla</h2>
+        <pre>por siempre
+   si <span style="color:#fbbf24">tocando _____?</span> entonces
+      decir "<span style="color:#fbbf24">¡Límite _____!</span>" 1 seg</pre>
+        <p>Copia el bloque completo aquí y agrega una regla más con SINO:</p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.5rem;"></span></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+
+      <div class="card c-a">
+        <h2>🎨 3. Tu límite inventado</h2>
+        <p>Dibuja tu propio cuadrado con un borde prohibido y escribe qué dice al tocarlo:</p>
+        <div style="width: 100%; height: 130px; border: 2px dashed #d97706; border-radius: 8px; margin-top: 0.5rem; background: #ffffff;"></div>
+        <p style="margin-top: 0.5rem;">Al tocar el borde dice: <span class="line" style="min-width: 240px;"></span></p>
+      </div>
+    </div>
+
+    <!-- HOJA 2: FICHA 7-9 AÑOS -->
+    <div class="page">
+      <h1>🚧 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">El Juego que Detecta Chocados (7–9 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-b">
+        <h2>🔢 1. Numera el programa del Auto</h2>
+        <p>El Auto persigue al Gato con las flechas. Numera el orden en que se ejecutan:</p>
+        <table>
+          <tr><td>decir "¡Perdiste! ¡Se tocaron!" 2 seg</td><td style="width:70px">___</td></tr>
+          <tr><td>si tecla [flecha derecha] → cambiar x por 6</td><td>___</td></tr>
+          <tr><td>por siempre</td><td>___</td></tr>
+          <tr><td>detener todo</td><td>___</td></tr>
+          <tr><td>si tocando Gato? entonces</td><td>___</td></tr>
+          <tr><td>cuando se presiona bandera verde</td><td>___</td></tr>
+        </table>
+      </div>
+
+      <div class="card c-b">
+        <h2>🐛 2. ¡Cazador de Bugs!</h2>
+        <p>Este programa debía avisar al tocar el borde, pero <b>nunca</b> dice nada. Encuentra el error:</p>
+        <pre>cuando se presiona bandera verde
+   si tocando borde? entonces
+      decir "¡Límite!" 1 seg
+   por siempre
+      si tecla [flecha derecha]? entonces
+         cambiar x por 8</pre>
+        <p><b>A) ¿Por qué nunca aparece el mensaje?</b></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><b>B) Copia el programa corregido (el SI debe quedar donde corresponde):</b></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+
+      <div class="card c-b">
+        <h2>🧭 3. La esquina</h2>
+        <p>El explorador tiene 4 reglas SI dentro del "si tocando borde". Si el gato se mete en la <b>esquina de arriba a la derecha</b>:</p>
+        <p><b>A) ¿Cuántos mensajes saldrán?</b> [ &nbsp; ] 1 &nbsp;&nbsp;&nbsp; [ &nbsp; ] 2 &nbsp;&nbsp;&nbsp; [ &nbsp; ] 4</p>
+        <p><b>B) ¿Cuáles y en qué orden?</b></p>
+        <p><span class="line" style="width: 100%; margin-bottom: 0.6rem;"></span></p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+    </div>
+
+    <!-- HOJA 3: FICHA 9-11 AÑOS -->
+    <div class="page">
+      <h1>🚧 Ficha de Trabajo: Programación</h1>
+      <div class="subtitle">Centro contra Disfraz, y las Vidas (9–11 años)</div>
+
+      <div class="info-box">
+        <span><b>Nombre:</b> <span class="line"></span></span>
+        <span><b>Fecha:</b> ____________</span>
+      </div>
+
+      <div class="card c-c">
+        <h2>📐 1. ¿Por qué el límite es 200 y no 240?</h2>
+        <p>El escenario va de −240 a 240. El disfraz del gato mide <b>80</b> de ancho. El programa frena cuando el <b>disfraz</b> toca el borde, pero la <b>posición x</b> marca el <b>centro</b> del gato.</p>
+        <p><b>Fórmula del límite del centro:</b> 240 − (ancho del disfraz ÷ 2)</p>
+        <table>
+          <tr><th>Sprity (disfraz)</th><th>Ancho</th><th>Mitad</th><th>Límite del centro (240 − mitad)</th></tr>
+          <tr><td>Gato</td><td>80</td><td>40</td><td>__________</td></tr>
+          <tr><td>Pelota</td><td>40</td><td>____</td><td>__________</td></tr>
+          <tr><td>Auto</td><td>96</td><td>____</td><td>__________</td></tr>
+          <tr><td>Tu sprite inventado</td><td>____</td><td>____</td><td>__________</td></tr>
+        </table>
+        <p><b>Pregunta:</b> si un sprite es más ALTO que ancho, ¿en qué dirección se frena antes: derecha/izquierda o arriba/abajo? ¿Por qué?</p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+
+      <div class="card c-c">
+        <h2>❤️ 2. El sistema de vidas</h2>
+        <p>Escribe en pseudocódigo (SI / ENTONCES / SINO) las reglas del juego de la prisión:</p>
+        <ul>
+          <li>La variable <code>vidas</code> empieza en <b>3</b>.</li>
+          <li>Si el gato toca el borde, pierde <b>1</b> vida.</li>
+          <li>Si se queda sin vidas, dice "¡PERDISTE!" y el juego se detiene.</li>
+        </ul>
+        <pre>cuando se presiona bandera verde
+   poner [vidas] en [ ___ ]
+
+   por siempre
+      si tocando borde? entonces
+         ________________________________________
+
+      si &lt;[vidas] = [ 0 ]&gt; entonces
+         ________________________________________
+         ________________________________________</pre>
+        <p style="margin-top: 0.5rem;"><b>Trampa a resolver:</b> si el gato se queda pegado al borde, el contador bajaría sin parar. ¿Cómo podrías evitar que pierda varias vidas de golpe con un solo roce? (Pista: de la sesión 9, "esperar ___ segundos".)</p>
+        <p><span class="line" style="width: 100%;"></span></p>
+      </div>
+
+      <div class="card c-c">
+        <h2>🤖 3. Puente al robot</h2>
+        <p>En la sesión 12 esto se convierte en Arduino. Une con flechas cada cosa de Scratch con su equivalente:</p>
+        <table>
+          <tr><td>si tocando borde?</td><td>→</td><td>________________________</td></tr>
+          <tr><td>tecla presionada?</td><td>→</td><td>________________________</td></tr>
+          <tr><td>cambiar x por 8</td><td>→</td><td>________________________</td></tr>
+        </table>
+        <p style="font-size: 0.9rem; color:#475569;">Banco de palabras: <i>digitalRead(botón) == LOW · un motor que gira · tocar el sensor de choque del carrito</i></p>
+      </div>
+    </div>
+  </body>
+</html>
