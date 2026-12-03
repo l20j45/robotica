@@ -95,6 +95,7 @@ Primera del bloque de programación (sesiones 9–12). Concepto central: el prog
   - `7-9_coreografia_repetir.sb3`: el gato recorre un cuadrado pequeño con REPETIR 4 [mover 60, girar 90].
   - `9-11_cuadrado_lapiz.sb3`: cuadrado de 100 pasos dibujado con la extensión Lápiz (incluida en el .sb3).
   - `extra_persecucion_2jugadores.sb3`: dos jugadores — el Gato con WASD y el Auto con flechas en una cancha verde con borde; al tocarse el Auto dice "¡Perdiste! ¡Se tocaron!" y se detiene todo (control_stop "all"). Servido de ejemplo para la sesión 10 (condicionales y colisiones: "si tocando Gato → perder").
+  - `extra_explorador_bordes.sb3`: Gato explorador con flechas que detecta QUÉ borde tocó (derecha/izquierda/arriba/abajo con posición x/y > o < umbral), dice el mensaje, cuenta los toques en la variable `bordes` (monitor visible). Una Pelota rebota sola con "rebotar si toca borde" + cambio de color: contraste entre detección manual y automática. Material de la sesión 10.
   Generados con script de Python; si Scratch no los abre, reconstruirlos con los bloques de `sesion.html`.
 
 Respuestas de referencia:
